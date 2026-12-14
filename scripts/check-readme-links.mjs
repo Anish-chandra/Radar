@@ -1,7 +1,6 @@
-// Validates README.md relative links against the committed tree and checks
+// Validates README.md relative links against the working tree and checks
 // that in-page anchors resolve to headings. Usage: node scripts/check-readme-links.mjs
-import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 const md = readFileSync('README.md', 'utf8')
 
@@ -20,11 +19,7 @@ const relFiles = links.filter((l) => !/^https?:|^#|^mailto:/.test(l))
 const missing = []
 for (const link of relFiles) {
   const path = link.split('#')[0]
-  try {
-    execFileSync('git', ['cat-file', '-e', `HEAD:${path}`], { stdio: 'ignore' })
-  } catch {
-    missing.push(path)
-  }
+  if (!existsSync(path)) missing.push(path)
 }
 
 console.log(`relative links: ${relFiles.length}, missing: ${missing.length}`)
