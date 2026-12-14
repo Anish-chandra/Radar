@@ -174,15 +174,15 @@ Windows-only platform stated.
 
 ## 17. Latest commit
 
-`518a54b6babf870a2fac60f1b1ba7e6927cbe2df` at the start of this session (local = `origin/main`,
-working tree clean); this report is committed afterwards.
+`a64a2777fbe06aa1ae9eed3691b07d03917d4d6b` (local = `origin/main`, working tree clean at the start
+of this audit); this report is committed afterwards.
 
 ## 18. GitHub Actions
 
-- CI run #13: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49343165519 (commit `518a54b`)
-- CodeQL run #5: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49343165525
-- Previous CI: #9 PASS (`940b098`), #8 PASS, #7 PASS, #6 FAIL (`7f3ed4d`, timeout - fixed), #5 PASS,
-  #4 PASS, #3 PASS.
+- CI run #14: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49350245155 (commit `a64a277`)
+- CodeQL run #6: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49350244845
+- Previous CI: #13 PASS (`518a54b`), #9 PASS (`940b098`), #8 PASS, #7 PASS, #6 FAIL (`7f3ed4d`,
+  timeout - fixed), #5 PASS, #4 PASS, #3 PASS.
 
 ## 18a. Open pull requests (Dependabot)
 
@@ -203,8 +203,9 @@ Manual action for the owner: review each PR on GitHub, let CI run, and merge/clo
 - Dev-toolchain advisories without a non-breaking fix.
 - Release/metadata/security settings not configured (no write credentials).
 - Cloud, Telegram and live Moonshine flows unverified without credentials or models.
-- The E2E suite was not re-run in this session (it needs a desktop session and Ollama; the last run
-  was green with 0 failed).
+- The full real-UI E2E suite **was re-run** in this session: 101 checks - 97 verified, 3 blocked,
+  1 partially verified, 0 failed (`docs/qa/results.json`). One harness assertion was corrected
+  (capture-source self-exclusion now checks the media-source ID) before the green run.
 
 ## 20. Manual tasks requiring owner action
 

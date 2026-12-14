@@ -399,7 +399,7 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 | Unit/integration | `npm test` | **90 passed** |
 | Typecheck | `npm run typecheck` | pass |
 | Production build | `npm run build` | pass |
-| Real-UI E2E | `node tests/e2e/qa.e2e.mjs` | **101 checks: 96 verified, 3 blocked, 2 partially verified, 0 failed** |
+| Real-UI E2E | `node tests/e2e/qa.e2e.mjs` | **101 checks: 97 verified, 3 blocked, 1 partially verified, 0 failed** |
 
 The E2E suite drives the real app with real Ollama inference, screen capture, a proxy and the
 filesystem. It needs Windows, a desktop session and Ollama. Blocked and partially verified checks

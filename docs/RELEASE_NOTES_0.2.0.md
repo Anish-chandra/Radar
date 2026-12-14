@@ -40,7 +40,7 @@ See [SECURITY.md](https://github.com/Anish-chandra/Radar/blob/main/SECURITY.md) 
 ## Verification
 
 - Typecheck: pass. Unit/integration tests: 90 passed. Production build: pass.
-- Real-UI E2E: 101 checks - 96 verified, 3 blocked, 2 partially verified, 0 failed.
+- Real-UI E2E: 101 checks - 97 verified, 3 blocked, 1 partially verified, 0 failed.
 - Windows installer: install → launch → uninstall verified. Portable build: launch verified.
 
 ## Known limitations

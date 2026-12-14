@@ -31,7 +31,7 @@
 - Moonshine bridge errors were overwritten by the process-exit status.
 
 ### Verified
-- 90 unit tests, 101 real-UI E2E checks (96 Verified, 3 Blocked, 2 Partially Verified, 0 Failed), installer install→launch→uninstall, portable launch. See `RADAR_0_2_0_TEST_REPORT.md`.
+- 90 unit tests, 101 real-UI E2E checks (97 Verified, 3 Blocked, 1 Partially Verified, 0 Failed), installer install→launch→uninstall, portable launch. See `RADAR_0_2_0_TEST_REPORT.md`.
 
 ### Removed
 - Tier gating and session cutoffs (replaced by an open usage tracker).

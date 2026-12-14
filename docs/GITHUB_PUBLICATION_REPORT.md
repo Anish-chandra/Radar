@@ -54,7 +54,7 @@ machine-specific paths, screen-derived content and third-party binary-derived da
 | Typecheck | PASS | `npm run typecheck` |
 | Unit/integration tests | PASS | `npm test` - 90/90 |
 | Production build | PASS | `npm run build` |
-| Real-UI E2E | NOT RUN in this phase | Last run on the same source: 101 checks - 96 verified, 3 blocked, 2 partially verified, 0 failed |
+| Real-UI E2E | NOT RUN in this phase | Later final run on the same source: 101 checks - 97 verified, 3 blocked, 1 partially verified, 0 failed (`docs/RADAR_0_2_0_TEST_REPORT.md`) |
 | README links/anchors | PASS | 10 relative links, 22 anchors, 0 unresolved (`scripts/check-readme-links.mjs`) |
 | CI workflow | NOT RUN | `.github/workflows/ci.yml` created; no push-triggered run could be observed (no `gh` CLI/API access) |
 

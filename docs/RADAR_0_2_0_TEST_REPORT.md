@@ -16,7 +16,7 @@ TypeScript 5.9.3, Ollama 0.40.22 (`qwen3.5:4b`), Python 3.12.7 with `moonshine_v
 | Typecheck | `npm run typecheck` | PASS |
 | Unit tests | `npm test` | **90 / 90 PASS** (14 files) |
 | Production build | `npm run build` | PASS |
-| Real-UI E2E | `node tests/e2e/qa.e2e.mjs` | **101 checks: 96 VERIFIED, 3 BLOCKED, 2 PARTIALLY VERIFIED, 0 FAILED** |
+| Real-UI E2E | `node tests/e2e/qa.e2e.mjs` | **101 checks: 97 VERIFIED, 3 BLOCKED, 1 PARTIALLY VERIFIED, 0 FAILED** |
 | Packaged app | `node tests/e2e/package-check.mjs` | PASS (v0.2.0, 8 views, settings/history paths, **capture 1920x1080 screen:0:0**, **responsive 68 px rail at 800x600**, **Interview Audio tab**, **3 AI Instructions profiles**) |
 | Installer 0.2.0 | silent install -> launch installed exe -> silent uninstall | PASS, install dir removed |
 | Portable 0.2.0 | launch | PASS (`Radar` window process after extraction) |
@@ -41,30 +41,31 @@ hotkey file, history import/export, usage, providers).
 - **Transcription client** against a mock multipart endpoint.
 - **Routing** between interviewer and user utterances.
 
-## Real-UI E2E (91 checks)
+## Real-UI E2E (101 checks)
 
-Feature groups (all through the actual UI unless stated):
+Final run, authoritative artifact `docs/qa/results.json` (log: `docs/qa/e2e-final-session.log`):
 
-| Area | Checks | Result |
-|---|---|---|
-| Shell/navigation (8 views) | 2 | VERIFIED |
-| Settings (theme, numeric, persistence) | 2 | VERIFIED |
-| Security (renderer surface, IPC, key storage, CSP) | 10 | VERIFIED |
-| Hotkeys (registration, real Alt+H dispatch, hotkeys.json, conflict, rebound dispatch, unregister) | 7 | VERIFIED |
-| AI Chat (real Ollama streaming, multi-turn, markdown, presets, usage) | 5 | VERIFIED |
-| Error handling & retry | 2 | VERIFIED |
-| Chat history (persist, search, rename, import, delete, fenced code, export) | 8 | 7 VERIFIED, 1 BLOCKED (native dialog) |
-| Browser (tabs, nav, automation, context, permissions, schemes, proxy, load error) | 11 | VERIFIED |
-| Dual/overlay (sources, capture, region + cancel, inspect, overlay open/capture/send) | 8 | VERIFIED |
-| Interview (mic access, manual mode, AI suggestion, audio tab status/device/gate/utterance error, Moonshine bridge error, live Moonshine) | 7 | 6 VERIFIED, 1 BLOCKED |
-| Agent (plan->approve->write, deny, runtime escape) | 3 | 1 VERIFIED, 1 VERIFIED, 1 VERIFIED* |
-| Usage (timer, no gate, counters, alert, dismiss, reset) | 6 | VERIFIED |
-| Updates (GitHub releases) | 1 | VERIFIED |
-| Telegram (start refusal, live flow, allowlist) | 3 | 1 VERIFIED, 1 BLOCKED, 1 PARTIALLY VERIFIED |
-| Responsive (5 sizes, rail, chat, audio) | 8 | VERIFIED |
-| Restart persistence (settings, history, usage) | 3 | VERIFIED |
+**101 checks - 97 VERIFIED, 3 BLOCKED, 1 PARTIALLY VERIFIED, 0 FAILED.**
 
-\* The final run recorded the agent write check as PARTIALLY VERIFIED (approval clicked, file content not observed within the check's window); this path was VERIFIED in earlier runs of the same suite. It is reported honestly as model/timing dependent.
+Areas exercised through the actual UI: shell/navigation of all 8 views; settings persistence;
+security boundaries (renderer surface, IPC, key storage, CSP); hotkey registration, real `Alt+H`
+dispatch, `hotkeys.json`, conflict reporting and rebound dispatch; real Ollama chat (streaming,
+multi-turn, markdown, presets, usage); error handling and retry; chat history (persist, search,
+rename, import, delete, fenced code, export); browser (tabs, navigation, automation, context capture,
+permissions, URL schemes, proxy, load errors); dual/overlay (sources, capture, region + cancel,
+inspect, overlay open/capture/send); interview (microphone access, manual mode, AI suggestion, audio
+tab status/devices/gating/utterance error, Moonshine bridge error); agent (plan → approve → write,
+deny, runtime workspace escape); usage (timer, counters, alert, dismiss, reset); updates (GitHub
+releases); Telegram (start refusal, live flow, allowlist); responsive layout at five viewport sizes;
+and restart persistence (settings, history, usage, AI instructions).
+
+### Count reconciliation
+
+An earlier run of the same suite produced **96/3/2**: in that run the model-dependent agent
+`write_file` check was PARTIALLY VERIFIED. The final run recorded it as VERIFIED, leaving one
+PARTIAL (Telegram allowlist, which needs a live bot), hence **97/3/1**. Model-dependent checks can
+shift between runs; every published figure is taken from the saved `results.json`, never from
+memory. The total (101) is unchanged.
 
 ### Blocked checks (exact reasons)
 

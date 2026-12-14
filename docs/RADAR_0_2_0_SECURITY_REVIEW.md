@@ -17,10 +17,10 @@ with no third-party executable material.
 | Renderer -> secrets | Only `secrets.status/set/clear`; there is no getter; keys are never returned to the renderer | VERIFIED (E2E API-surface probe; a saved dummy key was absent from the renderer and from disk plaintext) |
 | Secrets at rest | Electron `safeStorage` (DPAPI on Windows) in `secrets.enc.json` | VERIFIED on Windows; plaintext fallback exists only if the OS keyring is unavailable (documented) |
 | Filesystem (agent) | `resolveInsideReal`: lexical check + nearest-existing-ancestor `realpath`, symlink/junction escapes rejected | VERIFIED by adversarial integration tests (traversal, absolute outside, junction escape for read and write, malicious arg types) |
-| Command execution | `run_command` always requires explicit Approve with the exact command; cwd = workspace | VERIFIED (approval and denial in E2E) |
+| Command execution | `run_command` always requires explicit Approve with the exact command; cwd = workspace | PARTIALLY VERIFIED - the approval/denial gate was verified in the E2E for `write_file` (same gate), and command execution (cwd, exit code) is integration-tested; a `run_command` approval was not exercised end-to-end |
 | Embedded web content | Separate persistent session, no preload, sandbox, all permission requests denied, `javascript:`/`data:` navigation blocked, popups become tabs | VERIFIED (E2E: `getUserMedia` -> `DENIED:NotAllowedError`; `javascript:` -> `about:blank`) |
 | Screen capture | Only after an explicit action; Radar's own windows excluded; visible capture status | VERIFIED (E2E source/exclusion/dimension checks) |
-| Microphone | Only after an explicit Record/Start action; visible indicator | VERIFIED (mic access + indicator flow) |
+| Microphone | Only after an explicit Record/Start action; visible indicator | PARTIALLY VERIFIED - microphone access was verified in the E2E and the indicator is implemented, but the recording indicator was not E2E-asserted (recording needs a configured transcription provider) |
 | Remote control | Telegram off by default, own token, chat-ID allowlist, four commands | PARTIALLY VERIFIED (allowlist and refusal without token; no live bot) |
 | Updates | Own GitHub releases only, opens the release page, no download/execution | VERIFIED (no auto-updater code exists) |
 
