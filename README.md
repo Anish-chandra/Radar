@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/Anish-chandra/Radar/releases"><img alt="Release" src="https://img.shields.io/badge/release-v0.2.0-4aa8ff" /></a>
   <a href="https://github.com/Anish-chandra/Radar/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Anish-chandra/Radar/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/Anish-chandra/Radar/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/Anish-chandra/Radar/actions/workflows/codeql.yml/badge.svg" /></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4" />
   <img alt="Electron" src="https://img.shields.io/badge/Electron-45-47848f" />
   <img alt="React" src="https://img.shields.io/badge/React-19-61dafb" />

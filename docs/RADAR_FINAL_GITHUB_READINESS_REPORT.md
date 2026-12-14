@@ -124,10 +124,17 @@ for `main`.
 
 ## 12. GitHub security settings
 
-**BLOCKED** - all require repository settings access. Steps: Settings → Code security:
-enable Dependabot alerts + security updates, secret scanning + push protection (plan permitting),
-private vulnerability reporting; Security → Code scanning → set up CodeQL (JavaScript/TypeScript
-default setup). None can be enabled or verified from here; nothing is claimed to be enabled.
+| Setting | Status | Evidence |
+|---|---|---|
+| CodeQL | **PASS** (code-side) | `.github/workflows/codeql.yml` (codeql-action v4, `javascript-typescript`, least-privilege permissions) pushed in `940b098`; run #1 concluded **success**: https://github.com/Anish-chandra/Radar/actions/runs/49342606624 |
+| Dependabot version updates | **PASS** (code-side) | `.github/dependabot.yml` (npm weekly, grouped; Actions monthly) - Dependabot immediately ran successfully for npm and Actions on `940b098` |
+| Dependabot alerts / security updates | **BLOCKED** | Repository settings toggle; cannot be read or set without admin auth |
+| Secret scanning / push protection | **BLOCKED** | Repository settings (plan dependent) |
+| Private vulnerability reporting | **BLOCKED** | Repository settings |
+
+Manual steps for the blocked toggles: Settings → Code security and analysis → enable Dependabot
+alerts, Dependabot security updates, Secret scanning, Push protection, Private vulnerability
+reporting. Code scanning already receives CodeQL results from the committed workflow.
 
 ## 13. GitHub Release publication
 
@@ -167,13 +174,14 @@ Windows-only platform stated.
 
 ## 17. Latest commit
 
-`df510c698601d58c562fc909d9a7582bef0b571a` (this report is committed afterwards).
+`940b0985343c042486ac0c3d11ac6c7eb69479b4` (this report is committed afterwards).
 
 ## 18. GitHub Actions
 
-- Latest verified run: #7, **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49338679887
-  (commit `df510c6`)
-- Previous: #6 FAIL (`7f3ed4d`, timeout - fixed), #5 PASS, #4 PASS, #3 PASS.
+- Latest verified CI run: #9, **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49342606605
+  (commit `940b098`)
+- CodeQL run #1: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49342606624
+- Previous CI: #8 PASS, #7 PASS, #6 FAIL (`7f3ed4d`, timeout - fixed), #5 PASS, #4 PASS, #3 PASS.
 
 ## 19. Remaining limitations
 
