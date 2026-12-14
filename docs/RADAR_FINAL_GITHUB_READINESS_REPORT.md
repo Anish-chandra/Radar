@@ -75,8 +75,7 @@ installer and portable → publish.
 |---|---|
 | Workflow | `.github/workflows/ci.yml` - checkout@v5, setup-node@v5 (Node 22, npm cache), `npm ci`, typecheck, tests, build |
 | Permissions | `contents: read` only |
-| Latest run (#4, `48062ca`) | **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49331363709 |
-| Previous run (#3, `9f08d3a`) | PASS - https://github.com/Anish-chandra/Radar/actions/runs/49330875938 |
+| Verified green runs | **PASS** - #3 `9f08d3a` (49330875938), #4 `48062ca` (49331363709), #5 `bcd48a1` (49335227183) |
 | Typecheck | PASS |
 | Unit/integration tests | PASS (90/90 locally and on the runner) |
 | Production build | PASS |
