@@ -69,12 +69,22 @@ memory. The total (101) is unchanged.
 
 ### Blocked checks (exact reasons)
 
-| Check | Reason |
+The final run has exactly **3 blocked checks out of 101**, matching `docs/qa/results.json`:
+
+| Blocked E2E check (exact name from results.json) | Reason |
 |---|---|
-| Live Moonshine transcription | No Moonshine model is downloaded; downloading is a user action (`get_model_for_language('en')`) |
-| Groq/OpenAI Whisper live transcription | No API keys in this environment |
-| Authenticated Telegram flow | No bot token |
-| Conversation export | Native save dialog cannot be driven by Playwright |
+| `Chat history :: export conversation` | Native save dialog cannot be driven by Playwright |
+| `Interview mode :: live Moonshine transcription` | No Moonshine model is downloaded; downloading is a user action (`get_model_for_language('en')`) |
+| `Telegram remote :: authenticated Telegram command flow` | No bot token |
+
+Related limitations that are **not** separate E2E checks (they do not change the 101-check count):
+
+- **Groq/OpenAI Whisper live transcription** - no API keys in this environment. The E2E does cover the provider gate and the utterance error path, but not a real cloud transcription.
+- **System-loopback capture with real speech** - no automated speech source; the loopback pipeline is implemented but not exercised with audio.
+- **Web Speech fallback** - requires a Chromium speech backend unavailable in automated sessions.
+
+The single partially verified check is `Telegram remote :: sender allowlist enforcement`
+(code-reviewed; no live bot).
 
 ## Screenshot/capture test detail (real desktop)
 

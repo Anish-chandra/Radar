@@ -4,6 +4,11 @@ Date: 2026-12-14 · Project: `D:\radar` · Remote: `https://github.com/Anish-cha
 
 Status labels: **PASS**, **PARTIAL**, **BLOCKED**, **NOT RUN**.
 
+> **Historical snapshot.** Sections 1-5 record the initial publication as it happened. They are kept
+> unchanged for the record. The **current** repository state is in
+> [Current repository state (post-push)](#current-repository-state-post-push) at the end, and in
+> `RADAR_FINAL_GITHUB_READINESS_REPORT.md`.
+
 ## Repository
 
 | Item | Value |
@@ -85,6 +90,30 @@ Release notes ready for the GitHub Release form: `docs/RELEASE_NOTES_0.2.0.md`.
 ## Remaining limitations
 
 - Builds are unsigned (SmartScreen may warn).
-- The CI workflow has not executed yet.
+- The CI workflow has not executed yet. *(historical - it has since run successfully; see below)*
 - Release assets are not uploaded.
 - Live cloud/Telegram/Moonshine flows remain blocked without credentials, a bot token or a model.
+
+---
+
+## Current repository state (post-push)
+
+Verified 2026-12-14 against the live GitHub API and local Git. This section supersedes the status
+lines above; the earlier text is a historical snapshot.
+
+| Item | Current value |
+|---|---|
+| `main` HEAD | `598811158ca7f992b80b85e0fdd95bf472f69b86` |
+| CI | Run #17 - **SUCCESS** (https://github.com/Anish-chandra/Radar/actions/runs/49352827469) |
+| CodeQL | Run #9 - **SUCCESS** (https://github.com/Anish-chandra/Radar/actions/runs/49352827764) |
+| Dependabot PR #1 (`actions/checkout` 5 → 7) | **MERGED** (`06ccb05`) |
+| Dependabot PR #2 (`actions/setup-node` 5 → 7) | **MERGED** (`44beff3`) |
+| Dependabot PR #3 (dev-deps: @types/node 24→26, TypeScript 5.9.3→7.0.2) | **OPEN** - needs owner review; not safe to merge blindly |
+| Tag `v0.2.0` | Unchanged (`1fe535d` → `3e6038f`) |
+| GitHub Release | **None published** (`GET /releases` → `[]`) |
+| Repository description / topics | Still empty (`topics: []`) |
+| Visibility | Public, unchanged |
+
+Remaining owner actions: publish the `v0.2.0` Release with the verified installer and portable
+executables, set the description and topics, protect `main`, enable the security toggles, and review
+PR #3.

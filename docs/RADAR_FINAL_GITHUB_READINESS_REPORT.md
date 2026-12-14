@@ -174,28 +174,28 @@ Windows-only platform stated.
 
 ## 17. Latest commit
 
-`a64a2777fbe06aa1ae9eed3691b07d03917d4d6b` (local = `origin/main`, working tree clean at the start
+`598811158ca7f992b80b85e0fdd95bf472f69b86` (local = `origin/main`, working tree clean at the start
 of this audit); this report is committed afterwards.
 
 ## 18. GitHub Actions
 
-- CI run #14: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49350245155 (commit `a64a277`)
-- CodeQL run #6: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49350244845
-- Previous CI: #13 PASS (`518a54b`), #9 PASS (`940b098`), #8 PASS, #7 PASS, #6 FAIL (`7f3ed4d`,
-  timeout - fixed), #5 PASS, #4 PASS, #3 PASS.
+- CI run #17: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49352827469 (commit `5988111`)
+- CodeQL run #9: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49352827764
+- Previous CI: #14 PASS (`a64a277`), #13 PASS (`518a54b`), #9 PASS (`940b098`), #8 PASS, #7 PASS,
+  #6 FAIL (`7f3ed4d`, timeout - fixed), #5 PASS, #4 PASS, #3 PASS.
 
-## 18a. Open pull requests (Dependabot)
+## 18a. Dependabot pull requests (current, verified 2026-12-14)
 
-Three open PRs, all created by Dependabot after `dependabot.yml` was added. None were merged (no
-GitHub write access, and merging requires review):
-
-| PR | Update | Assessment |
+| PR | Update | State |
 |---|---|---|
-| #1 | `actions/checkout` 5 → 7 | Major action bump. Radar uses `pull_request` (not `pull_request_target`), so the v7 unsafe-checkout change does not affect it. Merge only after the PR's CI run is green. |
-| #2 | `actions/setup-node` 5 → 7 | Major action bump; Radar uses only `node-version` + npm cache. Merge after a green PR run. |
-| #3 | dev-dependencies group: `@types/node` 24 → 26 and `typescript` 5.9 → **7.0.2** | **Do not merge blindly.** TypeScript 7 is a major (typescript-go) change that may need tsconfig changes; the group also bundles an unrelated types bump. Recommend closing or holding until the TS 7 migration is planned. |
+| #1 | `actions/checkout` 5 → 7 | **MERGED** (merge commit `06ccb05`) |
+| #2 | `actions/setup-node` 5 → 7 | **MERGED** (merge commit `44beff3`) |
+| #3 | dev-dependencies group: `@types/node` 24 → 26 and `typescript` 5.9.3 → **7.0.2** | **OPEN** (verified via the GitHub API; base `940b098`, head `65a1d7ec`). Not merged. |
 
-Manual action for the owner: review each PR on GitHub, let CI run, and merge/close accordingly.
+PR #3 should **not** be merged blindly: TypeScript 7 is a major (typescript-go) change that may
+require tsconfig changes, and the group bundles an unrelated types bump. Recommend holding or
+closing it until a TS 7 migration is planned. The merged action bumps (#1/#2) were followed by
+green CI run #17.
 
 ## 19. Remaining limitations
 
