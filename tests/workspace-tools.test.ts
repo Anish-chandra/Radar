@@ -92,7 +92,8 @@ describe('workspace sandbox (real execution path)', () => {
     ).rejects.toThrow(/escapes/)
   })
 
-  it('requires a command and runs it with the workspace as cwd', async () => {
+  // These two tests spawn a real shell; cold CI runners can exceed the 5 s default.
+  it('requires a command and runs it with the workspace as cwd', { timeout: 30_000 }, async () => {
     await expect(executeWorkspaceTool({ name: 'run_command', args: {} }, ws)).rejects.toThrow(/needs a command/)
     const cmd = process.platform === 'win32' ? '(Get-Location).Path' : 'pwd'
     const out = await runCommand(cmd, ws)
@@ -103,7 +104,7 @@ describe('workspace sandbox (real execution path)', () => {
     expect(out.toLowerCase()).toContain(wsReal.toLowerCase())
   })
 
-  it('reports the exit code of failed commands', async () => {
+  it('reports the exit code of failed commands', { timeout: 30_000 }, async () => {
     const out = await runCommand('exit 3', ws)
     expect(out).toContain('exit code 3')
   })
