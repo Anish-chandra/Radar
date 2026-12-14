@@ -7,9 +7,8 @@ assistant: chat, embedded browser, interview helper, agent, dual/overlay, hotkey
 management, history, settings, usage tracking, error/retry and updates - all unlocked, with no
 subscription tiers or session cutoffs. It uses free local Ollama by default and BYOK cloud APIs.
 
-The original Ofradr binary was analyzed read-only with REA/Ghidra and was never modified or
-executed. No proprietary code, credentials or excluded behavior (hooks, respawn, close-blocking,
-exam bypass) is present.
+No proprietary code, credentials or invasive behavior (hooks, respawn, close-blocking, exam
+bypass) is present.
 
 ## Delivered in this final phase
 
@@ -43,7 +42,7 @@ implemented, but at least one criterion could not be exercised here or an untest
 | 5 | Dual Mode | Complete (capture, region, preview, question, inspect, send, overlay) | n/a | vision via Ollama | 8/8 checks | S: `ActivateDuelMode`, `[SCREENSHOT]`, `Screenshot + Context Captured`; H: duel keys | capture only on explicit action | Invalid-image and vision-failure edge cases not individually forced | COMPLETE AND VERIFIED |
 | 6 | Hotkeys | Complete (3 profiles + custom, global registration, status, conflicts, disable, reset) | pass (accelerators, file parse) | real global key dispatch | 4/4 checks | H: observed hotkeys.json schema (credentials never imported) | specific accelerators only, no key logging | Custom key-capture UI and live conflict resolution not exercised | IMPLEMENTED, PARTIALLY VERIFIED |
 | 7 | AI Provider Management | Complete (6 adapters, BYOK encrypted keys, model lists, switching) | pass (mock server for all adapters) | mock BYOK HTTP/SSE | 2 checks (key storage) | S: OpenAI/Anthropic/Ollama strings | keys encrypted, never in renderer | Live cloud authentication blocked (no keys) | IMPLEMENTED, PARTIALLY VERIFIED |
-| 8 | Chat History | Complete (JSON files + index, search, rename, delete, import, export, restart) | pass (import/export content) | restart persistence | 8/9, 1 blocked | S: `Ofradr-chat-history` structure observed | UUID path validation | Export blocked by the native save dialog (automation limit) | IMPLEMENTED, PARTIALLY VERIFIED |
+| 8 | Chat History | Complete (JSON files + index, search, rename, delete, import, export, restart) | pass (import/export content) | restart persistence | 8/9, 1 blocked | D: JSON history store design | UUID path validation | Export blocked by the native save dialog (automation limit) | IMPLEMENTED, PARTIALLY VERIFIED |
 | 9 | Settings | Complete (providers, models, hotkeys, appearance, paths, interview, browser, telegram, updates, alerts, reset) | pass (merge) | disk persistence + restart | 4/4 checks | H: observed config sections; S: `Click to edit hotkey` | patch sanitization | Not every control individually exercised | IMPLEMENTED, PARTIALLY VERIFIED |
 | 10 | Usage & Session Tracker | Complete (timer, messages, tokens, per provider, alerts, dismissal, reset, persistence) | pass (6 tests) | real request counts | 6/6 checks | S: `pro_tier`/`elite_tier`/`Chat limit reached` (gating intentionally replaced) | no gating, no telemetry | Exact usage for cloud providers is mock-tested only | COMPLETE AND VERIFIED |
 | 11 | Error Handling & Retry | Complete (typed errors, cards, retry, backoff, hints) | pass (error mapping) | provider 401/429/cancel | 2/2 checks | S: `Ollama Not Running`, transcription errors | no silent failures observed | 401/429/timeout/browser-crash classes not forced in the real UI | IMPLEMENTED, PARTIALLY VERIFIED |

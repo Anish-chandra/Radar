@@ -2,7 +2,7 @@
 
 This page is a quick index. The authoritative behavior descriptions are in
 [FEATURE_SPECIFICATIONS.md](FEATURE_SPECIFICATIONS.md) and the measured status is in
-[FEATURE_MATRIX.md](FEATURE_MATRIX.md) / [RADAR_0_2_0_TEST_REPORT.md](RADAR_0_2_0_TEST_REPORT.md).
+[RADAR_0_2_0_TEST_REPORT.md](RADAR_0_2_0_TEST_REPORT.md).
 
 ## Core
 

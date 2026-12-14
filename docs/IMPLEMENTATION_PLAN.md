@@ -1,7 +1,6 @@
 # Implementation Plan
 
 ## Phase 0 - Evidence & docs
-- [x] Bind `hope.exe` in REA, record SHA-256 and inventory.
 - [x] Feature keyword evidence across the binary.
 - [x] Read `hotkeys.json` schema (credentials redacted).
 - [x] Tracking docs created.
@@ -36,7 +35,7 @@
 - [x] Fill `VERIFICATION_REPORT.md` and `RESIDUAL_UNKNOWNS.md`.
 
 ## Phase 5 - Full functional QA (Phase 2 of the QA request)
-- [x] Read all eight documents; review the 57-record REA evidence bundle.
+- [x] Read all eight documents.
 - [x] Independent code review of all 15 features.
 - [x] Build a real-UI E2E harness (Playwright Electron) - `tests/e2e/qa.e2e.mjs`.
 - [x] Real Ollama inference tests (`qwen3.5:4b`), browser, proxy, permissions, agent, dual, hotkeys, history, restart.

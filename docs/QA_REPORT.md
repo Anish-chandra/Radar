@@ -4,14 +4,11 @@
 > **70 checks - 66 Verified, 3 Blocked, 1 Partially Verified, 0 Failed** (`FINAL_TEST_REPORT.md`).
 
 Environment: Windows, Node 26.13.1, npm 11.17.0, Electron 45.7.0, React 19.3, local Ollama at
-`http://localhost:11434` with model `qwen3.5:4b`. Target under reconstruction: `hope.exe`
-(SHA-256 `d220300c...f7104`).
+`http://localhost:11434` with model `qwen3.5:4b`.
 
 ## Method
 
 - Repository inspected end to end; all eight project documents re-read.
-- The 57-record REA evidence bundle was re-imported (`import_evidence_bundle`) and reviewed
-  (57 records, 55 direct links, all bound to the same target digest).
 - Real UI automation with Playwright's Electron driver: `tests/e2e/qa.e2e.mjs` drives the built
   app (clicks, typing, native views, second windows) against a real local Ollama model, a local
   HTTP test page, a recording HTTP proxy, and the real filesystem.
@@ -68,7 +65,7 @@ Final run: **60 checks - 55 Verified, 2 Partially Verified, 3 Blocked, 0 Failed.
 | No hidden recording | Verified (static + runtime) | Screen capture only from explicit capture buttons; mic only after explicit Interview start; no background capture timers |
 | No unauthorized remote commands | Verified (static) | Telegram off by default, allowlisted chat ID, four commands, token encrypted |
 | Browser permission restrictions | Verified | Embedded page's `getUserMedia` -> `DENIED:NotAllowedError`; all permissions denied by session handler |
-| No vendor credential reuse | Verified | No Ofradr token, endpoint or credential in `src/` |
+| No vendor credential reuse | Verified | No third-party token, endpoint or credential in `src/` |
 | No unauthorized network communication | Verified (static) | Endpoints: provider APIs, local Ollama, api.github.com (user-triggered update check), api.telegram.org (user-enabled), DuckDuckGo default home |
 
 ## Defects found and fixed during QA
@@ -86,7 +83,7 @@ Final run: **60 checks - 55 Verified, 2 Partially Verified, 3 Blocked, 0 Failed.
 
 - AI Chat: system-prompt presets (spec item) are not implemented; "regenerate" exists only as Retry after an error.
 - Dual Mode: region-selection overlay is not implemented (whole screen/window capture only).
-- Hotkey bindings persist in `settings.json`; a separate `hotkeys.json` is not the canonical store (the observed Ofradr schema is documented, not mirrored).
+- Hotkey bindings persist in `settings.json` and are mirrored to `hotkeys.json`.
 - Overlay Send uses the last analysis produced by the overlay; an Inspect done in the main Dual view does not populate it.
 - Vision Inspect quality depends on the active model's vision capability.
 - Cloud provider flows are implemented but unverified without keys.

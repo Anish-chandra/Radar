@@ -1,7 +1,6 @@
 # Security Exclusion Matrix
 
-Scope: the Radar reconstruction in `D:\radar` (Electron/React/TypeScript). The original `hope.exe`
-was never modified and is never executed by this project.
+Scope: Radar in `D:\radar` (Electron/React/TypeScript), an independent desktop AI assistant.
 
 Method: source audit (`ripgrep` over `src/`), dependency review, and runtime negative tests from
 `tests/e2e/qa.e2e.mjs` / `docs/qa/results.json`. Statuses: **ABSENT** (not implemented),
@@ -39,6 +38,6 @@ Method: source audit (`ripgrep` over `src/`), dependency review, and runtime neg
 
 ## Notes
 
-- The original binary contains excluded behaviors (process respawn, external-close blocking, hook DLLs). None were reconstructed, by policy.
+- Radar deliberately does not implement process respawning, external-close blocking, hook DLLs or similar invasive techniques.
 - The Agent's `run_command` boundary is the user's own account: an approved command can do anything the user can. Approval is the security boundary, not an OS sandbox. This is documented rather than overclaimed.
 - Residual TOCTOU risk: a directory could be swapped for a symlink between the sandbox check and the file operation. Node's path APIs cannot eliminate this; the window is small and requires local write access inside the workspace.

@@ -14,7 +14,7 @@ interface HistoryIndex {
 /**
  * Conversation persistence: one JSON file per conversation plus an index.
  * Root is configurable (default Documents/Radar-chat-history). A read-only
- * import from Desktop/Ofradr-chat-history is supported for migration.
+ * import from an external history folder is supported for migration.
  */
 export class HistoryStore {
   private root: string
@@ -196,7 +196,7 @@ export class HistoryStore {
     return res.filePath
   }
 
-  /** Import JSON conversations from an Ofradr-style history folder (read-only). */
+  /** Import JSON conversations from an external history folder (read-only). */
   async importFrom(folder: string): Promise<{ imported: number; skipped: number }> {
     await this.ensureLoaded()
     let imported = 0

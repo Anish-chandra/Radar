@@ -59,7 +59,7 @@ All features run unlocked in free/local mode. No tier gating, no session cutoff.
 - Per-provider model list and active model selection.
 
 ## 8. Chat History
-- JSON store: one file per conversation plus an index, under a configurable root (`Radar-chat-history` by default; import from `Ofradr-chat-history` supported).
+- JSON store: one file per conversation plus an index, under a configurable root (`Radar-chat-history` by default; import from an external history folder supported).
 - Search by title/content, rename, delete, export (Markdown/JSON).
 
 ## 9. Settings

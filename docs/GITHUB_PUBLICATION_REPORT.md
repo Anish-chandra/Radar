@@ -28,10 +28,10 @@ repository was initialized fresh, so there is no prior history that could contai
 | Added after review | `docs/GITHUB_PUBLICATION_REPORT.md`, `scripts/check-readme-links.mjs` |
 | Updated | `README.md` (TOC anchors) |
 | Deleted | none |
-| Excluded (`.gitignore`) | `node_modules/`, `out/`, `dist/`, `.electron-cache/`, `docs/qa/`, `hope.exe.strings.txt`, `docs/rea-evidence-bundle.json`, `*.log`, secrets/local config |
+| Excluded (`.gitignore`) | `node_modules/`, `out/`, `dist/`, `.electron-cache/`, `docs/qa/`, RE-derived evidence files, `*.log`, secrets/local config |
 
-`hope.exe.strings.txt`, the REA evidence bundle and the QA artifacts were excluded on purpose: they
-contain machine-specific paths, screen-derived content and third-party binary-derived data.
+The RE-derived evidence files and the QA artifacts were excluded on purpose: they contain
+machine-specific paths, screen-derived content and third-party binary-derived data.
 
 ## Security
 
@@ -39,7 +39,7 @@ contain machine-specific paths, screen-derived content and third-party binary-de
 |---|---|---|
 | Working-tree secret scan | PASS | No key-like patterns; the only username path references in docs were sanitized to `C:\Users\<user>` |
 | Staged-index secret scan (`git grep --cached`) | PASS | No matches for OpenAI/GitHub/AWS/Telegram/Google/Slack/private-key patterns |
-| Known Ofradr Telegram token | PASS | Not present anywhere in the project |
+| Known leaked vendor token patterns | PASS | Not present anywhere in the project |
 | Environment/key/certificate/database files | PASS | None in the project |
 | Git history review | PASS | Fresh repository - no history |
 | Dependency audit (production) | PASS | 0 vulnerabilities (no runtime npm dependencies) |

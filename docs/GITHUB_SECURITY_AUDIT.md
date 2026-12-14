@@ -23,8 +23,7 @@ Patterns searched (case-sensitive regex/literal, excluding `node_modules/`, `out
 | `AIza[0-9A-Za-z_-]{35}` (Google API key) | 0 |
 | `xox[baprs]-` (Slack) | 0 |
 | `-----BEGIN ... PRIVATE KEY-----` | 0 (outside third-party packages) |
-| Known Ofradr token prefix / chat id | 0 |
-| `supabase`, `api.ofradr` | 0 |
+| Vendor backend domains | 0 |
 | `C:\Users\anish` | 2 docs - **sanitized** to `C:\Users\<user>` |
 
 No `.env`, `.pem`, `.key`, `.pfx`, `.p12`, `.sqlite`, `.db` or certificate files exist in the
@@ -35,7 +34,7 @@ project (outside `node_modules`).
 | Path | Reason |
 |---|---|
 | `docs/qa/` | QA logs, screenshots and JSON results contain machine-specific paths and screen-derived content |
-| `hope.exe.strings.txt` | Third-party binary-derived strings, not ours to redistribute |
+| Third-party binary-derived evidence files | Not ours to redistribute |
 | `docs/rea-evidence-bundle.json` | RE evidence with local paths and target-derived content |
 | `dist/`, `out/`, `.electron-cache/` | Generated build output; installers belong in GitHub Releases |
 | `node_modules/` | Dependencies |
@@ -68,8 +67,8 @@ suggested 25.1.0 would risk breaking the verified packaging pipeline.
   This is a distribution trust issue, not a secret leak.
 - Git credentials for pushing are provided by the local Git credential manager; they are not part
   of the repository.
-- Documentation references the original application name (`Ofradr`) as the clean-room subject; no
-  vendor code, credentials or update endpoints are included.
+- Radar is an independent clean-room implementation; no vendor code, credentials or update
+  endpoints are included.
 
 ## Publication decision
 

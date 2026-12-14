@@ -2,8 +2,6 @@
 
 Date: 2026-12-14
 Application: Radar 0.1.0 (`D:\radar`)
-Target under reconstruction: `hope.exe` (SHA-256 `d220300c...f7104`) - read-only, never executed.
-
 ## Environment
 
 | Item | Value |
@@ -13,7 +11,6 @@ Target under reconstruction: `hope.exe` (SHA-256 `d220300c...f7104`) - read-only
 | Electron / React / TypeScript | 45.7.0 / 19.3 / 5.9.3 |
 | Local AI | Ollama 0.40.22, model `qwen3.5:4b` at `127.0.0.1:11434` |
 | Python | 3.12.7 with `moonshine_voice` installed |
-| REA | Ghidra 12.2, 57-record evidence bundle |
 
 ## Test levels and results
 

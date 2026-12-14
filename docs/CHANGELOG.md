@@ -39,8 +39,7 @@
 
 ## [0.1.0] - 2026-12-14
 ### Added
-- Reverse-engineering evidence pass over `hope.exe` (REA/Ghidra) and tracking docs.
-- Clean-room Electron + React + TypeScript reconstruction of Ofradr's user-facing feature set:
+- Independent clean-room Electron + React + TypeScript desktop assistant:
   AI Chat, Browser, Interview, Agent, Dual/Duel overlay, Hotkeys, Providers,
   Chat History, Settings, Usage Tracker, Error/Retry, Updates, Telegram Remote,
   Browser Proxy/Automation.

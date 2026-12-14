@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="radarHeroTitle radarHeroDesc">
+  <title id="radarHeroTitle">Radar - local-first desktop AI assistant</title>
+  <desc id="radarHeroDesc">An animated radar scope sweeping over a dark panel with the Radar wordmark and tagline.</desc>
+  <defs>
+    <radialGradient id="scopeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4aa8ff" stop-opacity="0.20"/>
+      <stop offset="70%" stop-color="#4aa8ff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#4aa8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweepGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4aa8ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4aa8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="panelGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111821"/>
+    </linearGradient>
+    <clipPath id="scopeClip">
+      <circle cx="160" cy="160" r="118"/>
+    </clipPath>
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .motion { display: none; }
+      }
+      .word { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#panelGradient)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#1f2a37" stroke-width="2"/>
+
+  <!-- subtle grid -->
+  <g stroke="#1a2430" stroke-width="1">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200"/>
+    <path d="M300 0 V320 M600 0 V320 M900 0 V320"/>
+  </g>
+
+  <!-- radar scope -->
+  <g>
+    <circle cx="160" cy="160" r="128" fill="url(#scopeGlow)"/>
+    <circle cx="160" cy="160" r="118" fill="#0a0f15" stroke="#243244" stroke-width="2"/>
+    <g fill="none" stroke="#4aa8ff">
+      <circle cx="160" cy="160" r="78" stroke-opacity="0.35"/>
+      <circle cx="160" cy="160" r="40" stroke-opacity="0.5"/>
+    </g>
+    <g stroke="#2a3a4d" stroke-width="1">
+      <path d="M160 42 V278 M42 160 H278"/>
+    </g>
+
+    <!-- rotating sweep -->
+    <g clip-path="url(#scopeClip)" class="motion">
+      <g>
+        <path d="M160 160 L160 42 A118 118 0 0 1 252 219 Z" fill="url(#sweepGradient)"/>
+        <path d="M160 160 L160 42" stroke="#6cc0ff" stroke-width="2" stroke-opacity="0.9"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 160 160" to="360 160 160" dur="6s" repeatCount="indefinite"/>
+      </g>
+      <!-- expanding ping -->
+      <circle cx="160" cy="160" r="10" fill="none" stroke="#4aa8ff" stroke-width="2" opacity="0">
+        <animate attributeName="r" values="10;115" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0" dur="4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- blips -->
+    <g>
+      <circle cx="216" cy="112" r="5" fill="#3ddc97">
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="3.5;6;3.5" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="112" cy="206" r="4" fill="#4aa8ff">
+        <animate attributeName="opacity" values="0.2;0.95;0.2" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="214" cy="216" r="3.5" fill="#7c5cff">
+        <animate attributeName="opacity" values="0.2;0.9;0.2" dur="5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <circle cx="160" cy="160" r="5" fill="#4aa8ff"/>
+  </g>
+
+  <!-- wordmark -->
+  <g class="word">
+    <text x="330" y="152" font-size="76" font-weight="700" letter-spacing="6" fill="#e6edf3">RADAR</text>
+    <text x="333" y="196" font-size="22" fill="#8b98a5">Local-first desktop AI assistant</text>
+    <g class="mono" font-size="15" fill="#4aa8ff">
+      <text x="333" y="238">Electron</text>
+      <text x="420" y="238" fill="#3a4654">·</text>
+      <text x="440" y="238">React</text>
+      <text x="512" y="238" fill="#3a4654">·</text>
+      <text x="532" y="238">TypeScript</text>
+      <text x="640" y="238" fill="#3a4654">·</text>
+      <text x="660" y="238">Windows</text>
+    </g>
+  </g>
+
+  <!-- version chip -->
+  <g>
+    <rect x="1044" y="36" width="112" height="30" rx="15" fill="#111a24" stroke="#26405a"/>
+    <text x="1100" y="56" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="14" fill="#9fd0ff">v0.2.0</text>
+  </g>
+  <g>
+    <rect x="1044" y="254" width="112" height="30" rx="15" fill="#0f1a14" stroke="#1f4a35"/>
+    <text x="1100" y="274" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="13" fill="#7fe3b4">MIT</text>
+  </g>
+</svg>

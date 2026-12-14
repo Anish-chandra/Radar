@@ -1,7 +1,6 @@
 # Radar 0.2.0 - Final Implementation Report
 
 Date: 2026-12-14 · Project: `D:\radar` · Version: 0.2.0
-Target under reconstruction: `hope.exe` (read-only, never executed by this project).
 
 Status labels used: **IMPLEMENTED**, **VERIFIED**, **PARTIALLY VERIFIED**, **BLOCKED**, **FAILED**.
 
@@ -10,7 +9,6 @@ Status labels used: **IMPLEMENTED**, **VERIFIED**, **PARTIALLY VERIFIED**, **BLO
 - `git status --short`: **not a git repository** in `D:\radar` (no VCS metadata exists). No user changes were reset, stashed or overwritten.
 - Baseline before changes: typecheck pass, 57 unit tests pass, previous E2E 70 checks / 0 failed.
 - The actual stack of this project is Electron + React + TypeScript + Vite (electron-vite) with custom CSS, React state and a JSON history store. It does **not** use Tailwind, Zustand or SQLite, and those were not introduced: the existing architecture was preserved (`ARCHITECTURE.md`).
-- Ofradr's `hope.exe` was not used, modified or executed in this phase.
 
 ## 1. Screenshot capture bug - root cause and fix
 

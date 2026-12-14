@@ -73,8 +73,7 @@ conflicts and registration failures are reported in the UI.
 
 ### History
 All conversations are saved as JSON under `Documents/Radar-chat-history`. Search, open, rename,
-export to Markdown/JSON, delete, or import a folder of conversations (including an Ofradr-style
-history folder).
+export to Markdown/JSON, delete, or import a folder of conversation JSON files.
 
 ### Usage
 A transparent local session timer, message counter and estimated token count (per provider).

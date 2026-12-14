@@ -12,8 +12,8 @@ export interface HotkeyRegistrationResult {
 
 /**
  * Global hotkeys via Electron globalShortcut. Bindings are plain
- * {vk, ctrl, alt, shift} objects (same shape as the Ofradr config schema we
- * observed) and are converted to Electron accelerators here.
+ * {vk, ctrl, alt, shift} objects (the legacy config shape) and are converted
+ * to Electron accelerators here.
  */
 export class HotkeyManager {
   private current: HotkeyMap | null = null

@@ -6,8 +6,8 @@ Status labels: **VERIFIED**, **PARTIALLY VERIFIED**, **BLOCKED**, **FAILED**.
 ## Scope and method
 
 Source audit of `src/` (Electron main, preload, renderer), dependency review, and runtime negative
-tests from the Playwright E2E (`docs/qa/results.json`). Radar is a local-first desktop assistant;
-the original Ofradr binary is not part of this application and was not executed.
+tests from the Playwright E2E (`docs/qa/results.json`). Radar is a local-first desktop assistant
+with no third-party executable material.
 
 ## Trust boundaries
 
@@ -43,12 +43,11 @@ the original Ofradr binary is not part of this application and was not executed.
 | `api.telegram.org` | Telegram remote | Off by default, user token |
 | Any site opened in the embedded browser | Browsing | User navigation |
 
-No telemetry, analytics or vendor endpoints exist. The Ofradr `/functions/v1/version-check` endpoint
-is not referenced anywhere.
+No telemetry, analytics or vendor update endpoints exist.
 
 ## Credential hygiene
 
-- No vendor credentials are present in source or docs; the Ofradr `hotkeys.json` token was never copied (the file itself is untouched outside the project).
+- No vendor credentials are present in source or docs.
 - API keys are masked inputs in the UI and are never included in screenshots, logs or test reports.
 - Test artifacts use fake keys (`sk-qa-dummy-...`) only, and they are cleared after the test.
 - Telegram tokens are stored in the same encrypted vault; error messages redact bot tokens.
