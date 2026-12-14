@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import {
@@ -96,7 +96,11 @@ describe('workspace sandbox (real execution path)', () => {
     await expect(executeWorkspaceTool({ name: 'run_command', args: {} }, ws)).rejects.toThrow(/needs a command/)
     const cmd = process.platform === 'win32' ? '(Get-Location).Path' : 'pwd'
     const out = await runCommand(cmd, ws)
-    expect(out.toLowerCase()).toContain(resolve(ws).toLowerCase())
+    // Compare against the canonical long path: Windows may hand out 8.3 names
+    // (e.g. RUNNER~1) from os.tmpdir() on CI runners while the shell prints the
+    // long form. realpath resolves both to the same location.
+    const wsReal = await realpath(ws)
+    expect(out.toLowerCase()).toContain(wsReal.toLowerCase())
   })
 
   it('reports the exit code of failed commands', async () => {
