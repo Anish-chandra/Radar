@@ -24,7 +24,7 @@ Patterns searched (case-sensitive regex/literal, excluding `node_modules/`, `out
 | `xox[baprs]-` (Slack) | 0 |
 | `-----BEGIN ... PRIVATE KEY-----` | 0 (outside third-party packages) |
 | Vendor backend domains | 0 |
-| `C:\Users\anish` | 2 docs - **sanitized** to `C:\Users\<user>` |
+| Local user profile path | 2 docs - **sanitized** to `C:\Users\<user>` |
 
 No `.env`, `.pem`, `.key`, `.pfx`, `.p12`, `.sqlite`, `.db` or certificate files exist in the
 project (outside `node_modules`).

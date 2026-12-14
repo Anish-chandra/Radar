@@ -48,3 +48,6 @@ test-results/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# local git recovery points (never committed)
+.git-backups/
