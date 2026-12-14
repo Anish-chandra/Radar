@@ -103,11 +103,11 @@ Verification: routing rules (UNIT VERIFIED), source separation and answer genera
 
 | Artifact | Path | SHA-256 |
 |---|---|---|
-| Production executable | `dist\win-unpacked\Radar.exe` | `F98B80F71D80FC817378FD2DA49A57D35DEFED0087364D2A0DEBD408F76DEDF2` |
-| Windows installer (NSIS) | `dist\Radar-Setup-0.2.0.exe` | `2298D19C9873511D28902E3052E256076A3DA5B47B4D124E2BBF1EC157A8F673` |
-| Portable | `dist\Radar-Portable-0.2.0.exe` | `9EA15EFB32A5B2D8A87DAD218A052CDF4352553375E7CB1D5C4063665DB0F927` |
+| Production executable | `dist\win-unpacked\Radar.exe` | `4153D2BAD4290B13710ADEDDA618B886B304F6E8782735859F65E78986E68FE4` |
+| Windows installer (NSIS) | `dist\Radar-Setup-0.2.0.exe` | `A79C0023903DBB73C2432B14C0C5BC665EEA089C263FCF656A2FADD0DFAEA1F9` |
+| Portable | `dist\Radar-Portable-0.2.0.exe` | `775F1C2DB0CD6853F19B56052407B34E94E7EA48371B1529014ABF419A5D07A8` |
 
-(The 0.2.0 artifacts were rebuilt after AI Instructions was added; the hashes above are the final ones. The installer and portable were re-verified after the rebuild.)
+(The 0.2.0 artifacts were rebuilt twice: once after AI Instructions was added, and once to exclude TypeScript build metadata from the ASAR. The hashes above are from the final packaging-cleanup rebuild; the installer, portable and unpacked app were re-verified afterwards.)
 
 The 0.1.0 installer and portable builds are preserved in `dist\`.
 

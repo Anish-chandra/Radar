@@ -6,6 +6,9 @@ directories:
   buildResources: build
 files:
   - out/**
+  # TypeScript incremental-build metadata is development-only, never runtime.
+  - "!out/tsc-node/**"
+  - "!out/tsc-web/**"
   - package.json
 extraResources:
   - from: build/icon.png

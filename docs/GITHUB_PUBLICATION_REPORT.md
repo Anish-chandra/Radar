@@ -69,8 +69,8 @@ Prepared locally, **not uploaded** (creating a GitHub Release needs the GitHub U
 
 | Asset | Path | SHA-256 |
 |---|---|---|
-| Installer | `dist\Radar-Setup-0.2.0.exe` | `2298D19C9873511D28902E3052E256076A3DA5B47B4D124E2BBF1EC157A8F673` |
-| Portable | `dist\Radar-Portable-0.2.0.exe` | `9EA15EFB32A5B2D8A87DAD218A052CDF4352553375E7CB1D5C4063665DB0F927` |
+| Installer | `dist\Radar-Setup-0.2.0.exe` | `A79C0023903DBB73C2432B14C0C5BC665EEA089C263FCF656A2FADD0DFAEA1F9` |
+| Portable | `dist\Radar-Portable-0.2.0.exe` | `775F1C2DB0CD6853F19B56052407B34E94E7EA48371B1529014ABF419A5D07A8` |
 
 Release notes ready for the GitHub Release form: `docs/RELEASE_NOTES_0.2.0.md`.
 

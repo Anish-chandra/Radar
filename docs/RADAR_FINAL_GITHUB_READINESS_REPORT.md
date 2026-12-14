@@ -66,9 +66,9 @@ update.
 
 | Artifact | Size | SHA-256 | Expected | Signature |
 |---|---|---|---|---|
-| `dist\Radar-Setup-0.2.0.exe` | 121,833,512 B | `2298D19C...A8F673` | match | NotSigned |
-| `dist\Radar-Portable-0.2.0.exe` | 110,778,541 B | `9EA15EFB...B0F927` | match | NotSigned |
-| `dist\win-unpacked\Radar.exe` | 250,802,688 B | `F98B80F7...6DEDF2` | match | NotSigned |
+| `dist\Radar-Setup-0.2.0.exe` | 121,816,084 B | `A79C0023...AEA1F9` | match | NotSigned |
+| `dist\Radar-Portable-0.2.0.exe` | 110,751,949 B | `775F1C2D...5D07A8` | match | NotSigned |
+| `dist\win-unpacked\Radar.exe` | 250,802,688 B | `4153D2BA...E68FE4` | match | NotSigned |
 
 Hashes were recalculated independently with `Get-FileHash -Algorithm SHA256`; full values are in
 `GITHUB_PUBLICATION_REPORT.md` and the release notes.

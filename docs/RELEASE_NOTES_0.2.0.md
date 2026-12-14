@@ -41,7 +41,7 @@ See [SECURITY.md](https://github.com/Anish-chandra/Radar/blob/main/SECURITY.md) 
 
 - Typecheck: pass. Unit/integration tests: 90 passed. Production build: pass.
 - Real-UI E2E: 101 checks - 97 verified, 3 blocked, 1 partially verified, 0 failed.
-- Windows installer: install → launch → uninstall verified. Portable build: launch verified.
+- Windows installer: install, launch, and uninstall verified. Portable build: launch verified.
 
 ## Known limitations
 
@@ -63,8 +63,8 @@ Requires Windows 10/11 x64. Free local AI needs [Ollama](https://ollama.com).
 ## Checksums (SHA-256)
 
 ```
-2298D19C9873511D28902E3052E256076A3DA5B47B4D124E2BBF1EC157A8F673  Radar-Setup-0.2.0.exe
-9EA15EFB32A5B2D8A87DAD218A052CDF4352553375E7CB1D5C4063665DB0F927  Radar-Portable-0.2.0.exe
+A79C0023903DBB73C2432B14C0C5BC665EEA089C263FCF656A2FADD0DFAEA1F9  Radar-Setup-0.2.0.exe
+775F1C2DB0CD6853F19B56052407B34E94E7EA48371B1529014ABF419A5D07A8  Radar-Portable-0.2.0.exe
 ```
 
 Verify in PowerShell: `Get-FileHash .\Radar-Setup-0.2.0.exe -Algorithm SHA256`
