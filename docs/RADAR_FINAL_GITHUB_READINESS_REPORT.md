@@ -58,7 +58,7 @@ update.
 | Responsive layout | PASS - 68 px rail at 800x600 |
 | Interview Audio tab | PASS |
 | AI Instructions profiles | PASS - 3 profiles |
-| Full real-UI E2E (101 checks) | NOT RUN in this session - last run: 96 verified, 3 blocked, 2 partially verified, 0 failed |
+| Full real-UI E2E | **PASS** - 101 checks: 97 verified, 3 blocked, 1 partially verified, **0 failed** (`docs/qa/results.json`, `docs/qa/e2e-final-session.log`). The first run this session had 1 failure caused by an over-broad harness assertion (another app's window is titled "radar · OpenCode"); it was replaced with a precise media-source-ID check and the suite re-ran green. |
 | Cloud providers / Telegram / Moonshine | BLOCKED - no keys, bot token or model |
 | Key isolation, browser permissions, agent approvals, workspace confinement | PASS - covered by the last E2E run and the unit/integration suites (`SECURITY_EXCLUSION_MATRIX.md`) |
 
@@ -174,14 +174,28 @@ Windows-only platform stated.
 
 ## 17. Latest commit
 
-`940b0985343c042486ac0c3d11ac6c7eb69479b4` (this report is committed afterwards).
+`518a54b6babf870a2fac60f1b1ba7e6927cbe2df` at the start of this session (local = `origin/main`,
+working tree clean); this report is committed afterwards.
 
 ## 18. GitHub Actions
 
-- Latest verified CI run: #9, **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49342606605
-  (commit `940b098`)
-- CodeQL run #1: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49342606624
-- Previous CI: #8 PASS, #7 PASS, #6 FAIL (`7f3ed4d`, timeout - fixed), #5 PASS, #4 PASS, #3 PASS.
+- CI run #13: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49343165519 (commit `518a54b`)
+- CodeQL run #5: **PASS** - https://github.com/Anish-chandra/Radar/actions/runs/49343165525
+- Previous CI: #9 PASS (`940b098`), #8 PASS, #7 PASS, #6 FAIL (`7f3ed4d`, timeout - fixed), #5 PASS,
+  #4 PASS, #3 PASS.
+
+## 18a. Open pull requests (Dependabot)
+
+Three open PRs, all created by Dependabot after `dependabot.yml` was added. None were merged (no
+GitHub write access, and merging requires review):
+
+| PR | Update | Assessment |
+|---|---|---|
+| #1 | `actions/checkout` 5 → 7 | Major action bump. Radar uses `pull_request` (not `pull_request_target`), so the v7 unsafe-checkout change does not affect it. Merge only after the PR's CI run is green. |
+| #2 | `actions/setup-node` 5 → 7 | Major action bump; Radar uses only `node-version` + npm cache. Merge after a green PR run. |
+| #3 | dev-dependencies group: `@types/node` 24 → 26 and `typescript` 5.9 → **7.0.2** | **Do not merge blindly.** TypeScript 7 is a major (typescript-go) change that may need tsconfig changes; the group also bundles an unrelated types bump. Recommend closing or holding until the TS 7 migration is planned. |
+
+Manual action for the owner: review each PR on GitHub, let CI run, and merge/close accordingly.
 
 ## 19. Remaining limitations
 

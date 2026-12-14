@@ -806,12 +806,18 @@ async function main() {
       const thumbs = await win.locator('.thumb').count()
       record('screen/window sources listed', 'Verified', `${thumbs} sources`)
 
-      const sourceNames = await win.evaluate(() =>
-        Array.from(document.querySelectorAll('.thumb .name')).map((n) => n.textContent ?? '')
+      // Precise self-exclusion check: Radar's own media source id must not be offered.
+      // (Other apps may legitimately have "radar" in their window title.)
+      const ownSourceId = await app.evaluate(({ BrowserWindow }) => {
+        const w = BrowserWindow.getAllWindows().find((x) => !x.webContents.getURL().includes('mode=overlay'))
+        return w?.getMediaSourceId() ?? ''
+      })
+      const sourceIds = await win.evaluate(() =>
+        Array.from(document.querySelectorAll('.thumb')).map((t) => t.getAttribute('title') ?? '')
       )
-      if (!sourceNames.some((n) => /Radar/i.test(n)))
-        record('Radar windows excluded from capture sources', 'Verified', sourceNames.join(' | ').slice(0, 160))
-      else record('Radar windows excluded from capture sources', 'Failed', sourceNames.join(' | '))
+      if (ownSourceId && !sourceIds.includes(ownSourceId))
+        record('Radar windows excluded from capture sources', 'Verified', `${sourceIds.length} sources, own id ${ownSourceId} absent`)
+      else record('Radar windows excluded from capture sources', 'Failed', `own=${ownSourceId} ids=${sourceIds.join(',')}`)
 
       const display = await app.evaluate(({ screen }) => {
         const d = screen.getPrimaryDisplay()
