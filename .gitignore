@@ -1,0 +1,50 @@
+# dependencies
+node_modules/
+
+# build output
+out/
+dist/
+.electron-cache/
+*.tsbuildinfo
+
+# local QA artifacts and reverse-engineering evidence
+# (machine-specific paths, desktop captures, third-party binary-derived data)
+docs/qa/
+hope.exe.strings.txt
+docs/rea-evidence-bundle.json
+
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+secrets.enc.json
+hotkeys.json
+*.pem
+*.key
+*.pfx
+*.p12
+
+# local databases and AI models
+*.sqlite
+*.sqlite3
+*.db
+models/
+*.gguf
+*.onnx
+*.safetensors
+
+# python (Moonshine bridge development)
+.venv/
+__pycache__/
+*.pyc
+
+# test output
+coverage/
+playwright-report/
+test-results/
+
+# logs and OS noise
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

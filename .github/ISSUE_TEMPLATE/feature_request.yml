@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement for Radar
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature requests are welcome. Please keep the scope within Radar's existing
+        desktop-assistant architecture and describe the user problem first.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - AI Chat
+        - Browser
+        - Interview
+        - Agent
+        - Dual / Overlay
+        - Hotkeys
+        - Providers
+        - History
+        - Settings / AI Instructions
+        - Usage
+        - Updates
+        - Packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: I often ... and Radar cannot ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Checklist
+      options:
+        - label: This does not require bypassing security controls or capturing data without user action
+          required: true

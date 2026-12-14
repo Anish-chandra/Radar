@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in Radar is not working as expected
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        **Do not paste API keys, tokens or private data.** Redact logs before posting.
+        For security vulnerabilities use the private channel described in SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Radar version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - AI Chat
+        - Browser
+        - Interview (Chat / Audio)
+        - Agent
+        - Dual / Overlay
+        - Hotkeys
+        - Providers / API keys
+        - Chat history
+        - Settings
+        - AI Instructions
+        - Usage
+        - Updates
+        - Installer / Packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots (redacted)
+      description: Terminal output, `%APPDATA%\radar-desktop` files or images. Remove secrets.
