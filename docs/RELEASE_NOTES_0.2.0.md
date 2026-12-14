@@ -57,4 +57,16 @@ See [SECURITY.md](https://github.com/Anish-chandra/Radar/blob/main/SECURITY.md) 
 Download `Radar-Setup-0.2.0.exe` (installer) or `Radar-Portable-0.2.0.exe` (portable) below.
 Requires Windows 10/11 x64. Free local AI needs [Ollama](https://ollama.com).
 
+> These builds are **unsigned** (no code-signing certificate), so Windows SmartScreen may warn.
+> Verify the checksums below after downloading.
+
+## Checksums (SHA-256)
+
+```
+2298D19C9873511D28902E3052E256076A3DA5B47B4D124E2BBF1EC157A8F673  Radar-Setup-0.2.0.exe
+9EA15EFB32A5B2D8A87DAD218A052CDF4352553375E7CB1D5C4063665DB0F927  Radar-Portable-0.2.0.exe
+```
+
+Verify in PowerShell: `Get-FileHash .\Radar-Setup-0.2.0.exe -Algorithm SHA256`
+
 **Full changelog:** [CHANGELOG.md](https://github.com/Anish-chandra/Radar/blob/main/docs/CHANGELOG.md)
